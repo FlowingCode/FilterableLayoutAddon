@@ -1,11 +1,20 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/filterable-layout-add-on)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/filterable-layout-add-on.svg)](https://vaadin.com/directory/component/filterable-layout-add-on)
 [![Build Status](https://jenkins.flowingcode.com/buildStatus/icon?job=FilterableLayout-14-addon)](https://jenkins.flowingcode.com/job/FilterableLayout-14-addon)
+[![Vaadin Directory](https://img.shields.io/vaadin-directory/v/filterable-layout-add-on)](https://vaadin.com/directory/component/filterable-layout-add-on)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.vaadin.addons/filterable-layout-addon)
 
-# Filterable Layout Add-on for Vaadin 14+
+# Filterable Layout Add-on
 
 Filterable Layout is an extension for Vaadin 14+, that allows you to build forms that can be filtered to only display components with a certain caption.
+
+## Features
+
+* Filters the components of a layout while the user types in a text field, by matching their label or text (case insensitive)
+* Nested layouts are filtered recursively, and a layout is hidden when none of its components match
+* Additional containers can be filtered together with an element (for instance, the content of a tab)
+* Optional CSS class name for the components that match the filter
+* The components that do not match can be hidden or kept visible
 
 ## Supported versions
 
@@ -13,11 +22,33 @@ Supported versions: Vaadin 14-25 (add-on version 2.x)
 
 ## Online demo
 
-[Online demo here](http://addonsv14.flowingcode.com/filterablelayout)
+[Online demo here](https://addonsv25.flowingcode.com/filterablelayout)
 
 ## Download release
 
 [Available in Vaadin Directory](https://vaadin.com/directory/component/filterable-layout-add-on)
+
+### Maven install
+
+Add the following dependencies in your pom.xml file:
+
+```xml
+<dependency>
+   <groupId>com.flowingcode.vaadin.addons</groupId>
+   <artifactId>filterable-layout-addon</artifactId>
+   <version>X.Y.Z</version>
+</dependency>
+```
+<!-- the above dependency should be updated with latest released version information -->
+
+```xml
+<repository>
+   <id>vaadin-addons</id>
+   <url>https://maven.vaadin.com/vaadin-addons</url>
+</repository>
+```
+
+For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
 
 ## Building and running demo
 
@@ -28,11 +59,7 @@ To see the demo, navigate to http://localhost:8080/
 
 ## Release notes
 
-- **Version 2.0.0** Initial release for Vaadin 14+ NPM mode
-
-## Roadmap
-
-* Support for more container components
+See [here](https://github.com/FlowingCode/FilterableLayoutAddon/releases)
 
 ## Issue tracking
 
@@ -80,24 +107,44 @@ Filterable Layout Add-on is written by Flowing Code S.A.
 
 ### Instantiating
 
-        VerticalLayout vl = new VerticalLayout();
-		...
-		TextField filter = createTextField("Filter");
-		FilterableLayoutExtension flayout = new FilterableLayoutExtension(filter, vl.getElement());
+```java
+VerticalLayout vl = new VerticalLayout();
+...
+TextField filter = new TextField("Filter");
+FilterableLayoutExtension flayout = new FilterableLayoutExtension(filter, vl.getElement());
+```
+
+### Filtering additional containers
+
+```java
+flayout.addContainerToFilter(tab1.getElement(), tab1Content.getElement());
+```
 
 ### Adding a filtered style
 
-		flayout.setFilteredStyleName("filtered");
+```java
+flayout.setFilteredStyleName("filtered");
+```
 
 ### Configuring it to hide or not filtered components
 
-		Checkbox cb = new Checkbox("Hide filtered components");
-		cb.setValue(true);
-		cb.addValueChangeListener(e -> {
-			flayout.setHideFilteredComponents(e.getValue());
-			flayout.filterComponents(filter.getValue(), vl.getElement());
-		});
+```java
+Checkbox cb = new Checkbox("Hide filtered components");
+cb.setValue(true);
+cb.addValueChangeListener(e -> {
+  flayout.setHideFilteredComponents(e.getValue());
+  flayout.filterComponents(filter.getValue(), vl.getElement());
+});
+```
 
+## Special configuration when using Spring
 
+By default, Vaadin Flow only includes `com/vaadin/flow/component` to be always scanned for UI components and views. For this reason, the add-on might need to be allowed in order to display correctly. 
 
+To do so, just add `com.flowingcode` to the `vaadin.allowed-packages` property in `src/main/resources/application.properties`, like:
 
+```
+vaadin.allowed-packages = com.vaadin,org.vaadin,dev.hilla,com.flowingcode
+```
+ 
+More information on Spring scanning configuration [here](https://vaadin.com/docs/latest/integrations/spring/configuration/#configure-the-scanning-of-packages).
