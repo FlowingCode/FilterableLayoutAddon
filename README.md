@@ -1,6 +1,6 @@
 [![Published on Vaadin Directory](https://img.shields.io/badge/Vaadin%20Directory-published-00b4f0.svg)](https://vaadin.com/directory/component/filterable-layout-add-on)
 [![Stars on vaadin.com/directory](https://img.shields.io/vaadin-directory/star/filterable-layout-add-on.svg)](https://vaadin.com/directory/component/filterable-layout-add-on)
-[![Build Status](https://jenkins.flowingcode.com/buildStatus/icon?job=FilterableLayout-14-addon)](https://jenkins.flowingcode.com/job/FilterableLayout-14-addon)
+[![Build Status](https://github.com/FlowingCode/FilterableLayoutAddon/actions/workflows/maven.yml/badge.svg)](https://github.com/FlowingCode/FilterableLayoutAddon/actions/workflows/maven.yml)
 [![Vaadin Directory](https://img.shields.io/vaadin-directory/v/filterable-layout-add-on)](https://vaadin.com/directory/component/filterable-layout-add-on)
 [![Javadoc](https://img.shields.io/badge/javadoc-00b4f0)](https://javadoc.flowingcode.com/artifact/com.flowingcode.vaadin.addons/filterable-layout-addon)
 
@@ -48,7 +48,7 @@ Add the following dependencies in your pom.xml file:
 </repository>
 ```
 
-For SNAPSHOT versions see [here](https://maven.flowingcode.com/snapshots/).
+SNAPSHOT versions are published to [GitHub Packages](https://github.com/FlowingCode/FilterableLayoutAddon/packages) (`https://maven.pkg.github.com/FlowingCode/FilterableLayoutAddon`), which requires authenticating with a GitHub token that has the `read:packages` scope.
 
 ## Building and running demo
 
